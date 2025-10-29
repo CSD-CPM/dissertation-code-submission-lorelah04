@@ -1,0 +1,30 @@
+/* Radio buttons spacing */
+.radio-group {
+    margin-bottom: 1rem;
+}
+
+/* Radio label hover effect */
+.radio-group label:hover {
+    color: #007bff; /* highlight on hover */
+    cursor: pointer;
+}
+
+/* Submit button custom style */
+button.load-btn {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    padding: 0.5rem 1.2rem;
+    border-radius: 5px;
+    transition: background-color 0.2s;
+}
+
+button.load-btn:hover {
+    background-color: #0056b3;
+}
+
+/* Optional: margin for back link */
+a.red-text {
+    display: inline-block;
+    margin-top: 1rem;
+}

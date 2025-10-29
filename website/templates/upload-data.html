@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    Upload Data - Customer Churn Predictor
+{% endblock %}
+
+{% block extra_styles %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/upload-data.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+{% endblock %}
+
+{% block navbar_links %}
+    <li class="nav-item mx-auto">
+        <a href="{{ url_for('views.home') }}" class="nav-link nav-under">Home</a>
+    </li>
+    <li class="nav-item mx-auto">
+        <a href="{{ url_for('views.upload_data') }}" class="nav-link nav-under active">Upload Data</a>
+    </li>
+    <li class="nav-item mx-auto">
+        <a href="{{ url_for('views.process_data') }}" class="nav-link nav-under">Process Data</a>
+    </li>
+    <li class="nav-item mx-auto">
+        <a href="{{ url_for('views.visualizations') }}" class="nav-link nav-under">Visualizations</a>
+    </li>
+{% endblock %}
+
+{% block page_content %}
+<section class="csv-upload-section container py-5">
+
+  <!-- Section Heading -->
+  <h2 class="mb-4 fw-bold">
+    <i class="fa-solid fa-upload red-text"></i>
+    Upload Customer Data CSV
+  </h2>
+
+  <!-- Normal File Input with display -->
+  <div class="mb-3">
+    <label class="form-label">Select CSV file:</label>
+    <div class="input-group">
+      <input type="text" class="form-control" id="normal-file-display" placeholder="No file chosen" readonly>
+      <button class="btn btn-outline-secondary" id="normal-file-btn"><i class="fas fa-folder-open"></i>
+        Browse</button>
+      <input type="file" id="upload_excel_normal" accept=".csv" hidden>
+    </div>
+  </div>
+
+  <!-- Drag and Drop Zone -->
+  <form class="mb-3" id="uploadForm" method="POST">
+    <div id="drop_zone" class="drop-zone">
+      <div class="icon mb-2">
+        <i class="fas fa-cloud-upload-alt"></i>
+      </div>
+      <p class="drop-text mb-0">Drag & drop your CSV file here</p>
+      <small class="text-muted">or click to browse</small>
+      <input class="file-input" type="file" id="upload_excel" accept=".csv" hidden>
+    </div>
+  </form>
+
+  <!-- Progress Bar -->
+  <div class="progress mt-4 mb-4" style="height: 12px; display:none;" id="upload-progress">
+    <div class="progress-bar" role="progressbar" style="width:0%;" id="progress-bar"></div>
+  </div>
+
+  <!-- CSV Preview -->
+  <div id="preview-container" style="display: none;">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h5 class="fw-semibold mb-0">CSV Preview (first 5 rows)</h5>
+      <div>
+        <button type="button" class="btn btn-outline-secondary btn-sm me-2" id="change-file-btn">
+          <i class="fas fa-edit"></i> Change File
+        </button>
+        <button type="button" class="btn btn-success btn-sm mt-3" id="confirm-upload-btn" disabled>
+          <i class="fas fa-check"></i> Confirm & Upload
+        </button>
+      </div>
+    </div>
+
+    <!-- Inline message container -->
+    <div id="upload-message" class="mt-3"></div>
+
+    <div class="table-responsive">
+      <table id="csv-preview" class="table table-bordered table-striped table-hover table-sm"></table>
+    </div>
+  </div>
+
+</section>
+{% endblock %}
+
+{% block extra_scripts %}
+    <script src="{{ url_for('static', filename='js/upload-data.js') }}"></script>
+{% endblock %}

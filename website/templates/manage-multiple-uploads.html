@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    Visualizations - Customer Churn Predictor
+{% endblock %}
+
+{% block extra_styles %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/manage-multiple-uploads.css') }}">
+{% endblock %}
+
+{% block navbar_links %}
+    <li class="nav-item mx-auto">
+        <a href="{{ url_for('views.home') }}" class="nav-link nav-under">Home</a>
+    </li>
+    <li class="nav-item mx-auto">
+        <a href="{{ url_for('views.upload_data') }}" class="nav-link nav-under">Upload Data</a>
+    </li>
+    <li class="nav-item mx-auto">
+        <a href="{{ url_for('views.process_data') }}" class="nav-link nav-under">Process Data</a>
+    </li>
+    <li class="nav-item mx-auto">
+        <a href="{{ url_for('views.visualizations') }}" class="nav-link nav-under">Visualizations</a>
+    </li>
+{% endblock %}
+
+{% block page_content %}
+    <section class="container">
+        <h2>Multiple CSV Files Found</h2>
+        <p>Please select which file you'd like to visualize:</p>
+        
+        <form method="POST">
+            {% for file in csv_files %}
+                <div class="radio-group">
+                    <label>
+                        <input type="radio" name="selected_file" value="{{ file }}" required>
+                        {{ file }}
+                    </label>
+                </div>
+            {% endfor %}
+            
+            <button type="submit" class="load-btn">
+                Load Selected File
+            </button>
+        </form>
+
+        <a href="{{ url_for('views.visualizations') }}" class="red-text">Back to Visualizations</a>
+
+    </section>
+{% endblock %}

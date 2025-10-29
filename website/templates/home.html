@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    Home - Customer Churn Predictor
+{% endblock %}
+
+{% block extra_styles %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/home.css') }}">
+{% endblock %}
+
+{% block page_content %}
+    <section class="home-container">
+        <h1 class="display-4 mb-5">Customer Churn Predictor</h1>
+        <section class="container">
+            <h2 class="mb-3 h4">Get started with Customer Churn Predictor</h2>
+
+            <ol>
+                <li>Download the <a href="{{ url_for('static', filename='samples/product-clt-empty.csv') }}" download="Product-clt.csv">CSV Template</a></li>
+                <li>Enter the customer data in the CSV file, following the template and upload the file in the 'Upload Data' page.</li>
+                <li>Navigate to the next page and use the "Choose File" button to upload your completed template or simply drop the file in the designated area.</li>
+                <li>Submit your file to receive your Customer Churn prediction.</li>
+            </ol>
+
+            <div class="d-flex flex-column gap-3">
+                <a class="btn home-btn" href="{{ url_for('views.upload_data') }}">Upload Data</a>
+                <a class="btn home-btn" href="{{ url_for('views.process_data') }}">Process Data</a>
+                <a class="btn home-btn" href="{{ url_for('views.visualizations') }}">Visualizations</a>
+            </div>
+        </section>
+    </section>
+{% endblock %}

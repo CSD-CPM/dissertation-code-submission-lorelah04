@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    Process Data - Customer Churn Predictor
+{% endblock %}
+
+{% block extra_styles %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/process-data.css') }}">
+{% endblock %}
+
+{% block navbar_links %}
+    <li class="nav-item mx-auto">
+        <a href="{{ url_for('views.home') }}" class="nav-link nav-under">Home</a>
+    </li>
+    <li class="nav-item mx-auto">
+        <a href="{{ url_for('views.upload_data') }}" class="nav-link nav-under">Upload Data</a>
+    </li>
+    <li class="nav-item mx-auto">
+        <a href="{{ url_for('views.process_data') }}" class="nav-link nav-under active">Process Data</a>
+    </li>
+    <li class="nav-item mx-auto">
+        <a href="{{ url_for('views.visualizations') }}" class="nav-link nav-under">Visualizations</a>
+    </li>
+{% endblock %}
+
+{% block page_content %}
+    <section class="container">
+        <h1 class="mb-5">Train the model</h1>
+
+        {% if df is none %}
+            <p class="lead">There is not uploaded file for the training. Please upload one <a class="red-text" href="{{ url_for('views.upload_data') }}">here.</a></p>
+        {% elif df.empty %}
+            <p class="lead">The uploaded csv is empty. Please upload a csv with training data <a class="red-text" href="{{ url_for('views.upload_data') }}">here.</a></p>
+        {% else %}
+            <section class="df-container">
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                    <h2 class="h4">File Preview:</h2>
+                    <button id="train-btn" class="btn btn-primary train-btn">Train Model</button>
+                </div>
+
+                <!-- Hidden loading indicator -->
+                <div id="loading" class="text-center mt-3" style="display: none;">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">Training...</span>
+                    </div>
+                    <p class="mt-2">Model is training, please wait...</p>
+                </div>
+
+                {{ df.head().to_html(classes="table table-striped table-hover", border=0, index=False, justify="left", escape=False) | safe }}
+            </section>
+        {% endif %}
+    </section>
+
+    <!-- Toast container at top center -->
+    <div class="toast-container-top">
+        <div id="trainToast" class="toast align-items-center text-bg-success border-0" role="alert">
+            <div class="d-flex">
+                <div class="toast-body" id="trainToastBody">Message</div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+{% block extra_scripts %}
+    <script src="{{ url_for('static', filename='js/process-data.js') }}"></script>
+{% endblock %}

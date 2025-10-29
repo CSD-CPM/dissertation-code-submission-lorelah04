@@ -1,0 +1,154 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    Visualizations - Customer Churn Predictor
+{% endblock %}
+
+{% block extra_styles %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/visualizations.css') }}">
+{% endblock %}
+
+{% block navbar_links %}
+    <li class="nav-item mx-auto">
+        <a href="{{ url_for('views.home') }}" class="nav-link nav-under">Home</a>
+    </li>
+    <li class="nav-item mx-auto">
+        <a href="{{ url_for('views.upload_data') }}" class="nav-link nav-under">Upload Data</a>
+    </li>
+    <li class="nav-item mx-auto">
+        <a href="{{ url_for('views.process_data') }}" class="nav-link nav-under">Process Data</a>
+    </li>
+    <li class="nav-item mx-auto">
+        <a href="{{ url_for('views.visualizations') }}" class="nav-link nav-under active">Visualizations</a>
+    </li>
+{% endblock %}
+
+{% block page_content %}
+    <section class="container">
+        {% if df is not none and not df.empty %}
+            <h1 class="mb-5 text-center">Here are the stats for the file.</h1>
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-3 mb-5">
+                <section>
+                    <h2 class="h4">Individual Stats</h2>
+                    <p class="overall-stats">There are {{ df['ID_product'].nunique() }} unique products and {{ df['ID'].nunique() }} unique costumers.</p>
+                    
+                    <h2 class="h4 mt-3">The months with the most sales are</h2>
+                    <ul>
+                        <li class="mb-2">{{ df['Month'].value_counts().head().index[0] }}: {{ df['Month'].value_counts().head().values[0] }}</li>
+                        <li class="mb-2">{{ df['Month'].value_counts().head().index[1] }}: {{ df['Month'].value_counts().head().values[1] }}</li>
+                        <li class="mb-2">{{ df['Month'].value_counts().head().index[2] }}: {{ df['Month'].value_counts().head().values[2] }}</li>
+                    </ul>
+
+                    <br>
+                    <p class="lead fw-bold">Predicted churners</p>
+                     <a href="{{ url_for('views.download_excluded') }}" class="btn btn-primary">
+                        Download as CSV
+                    </a>
+
+                </section>
+
+                <section>
+                    <h2 class="h4">Top 3 most sold categories include</h2>
+                    <!-- {{ df['Category'].value_counts().head().reset_index(name='Count').to_html(classes="table table-striped table-hover", border=0, index=False, justify="left", escape=False) | safe }} -->
+                    <ol>
+                        <li class="mb-2">{{ df['Category'].value_counts().head().index[0] }}: {{ df['Category'].value_counts().head().values[0] }}</li>
+                        <li class="mb-2">{{ df['Category'].value_counts().head().index[1] }}: {{ df['Category'].value_counts().head().values[1] }}</li>
+                        <li class="mb-2">{{ df['Category'].value_counts().head().index[2] }}: {{ df['Category'].value_counts().head().values[2] }}</li>
+                    </ol>
+                </section>
+            </div>
+
+            <!-- Graphs -->
+            <div class="container-fluid py-5">
+                <h1 class="mb-4">Visualizations</h1>
+            
+                <!-- Boxplot - Full width -->
+                <div class="chart-container">
+                    <div class="chart-header" onclick="toggleChart(event)">
+                        <div class="chart-title">Most Sold Products</div>
+                        <div class="chart-toggle-icon">▼</div>
+                    </div>
+                    <div class="chart-content">
+                        {% if most_sold_div is not none %}
+                        {{ most_sold_div | safe }}
+                        {% else %}
+                        <p class="chart-failed">Unable to load chart</p>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <!-- Least Sold -->
+                <div class="charts-row">
+                    <div class="chart-container">
+                        <div class="chart-header" onclick="toggleChart(event)">
+                            <div class="chart-title">Least Sold Products</div>
+                            <div class="chart-toggle-icon">▼</div>
+                        </div>
+                        <div class="chart-content">
+                            {% if least_sold_div is not none %}
+                            {{ least_sold_div | safe }}
+                            {% else %}
+                            <p class="chart-failed">Unable to load chart</p>
+                            {% endif %}
+                        </div>
+                    </div>
+            
+                    <div class="chart-container">
+                        <div class="chart-header" onclick="toggleChart(event)">
+                            <div class="chart-title">Least Sold Category by Month</div>
+                            <div class="chart-toggle-icon">▼</div>
+                        </div>
+                        <div class="chart-content">
+                            {% if least_sold_category_div is not none %}
+                            {{ least_sold_category_div | safe }}
+                            {% else %}
+                            <p class="chart-failed">Unable to load chart</p>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            
+                <!-- Best Products and Sales -->
+                <div class="charts-row">
+                    <div class="chart-container">
+                        <div class="chart-header" onclick="toggleChart(event)">
+                            <div class="chart-title">Best Products by Month</div>
+                            <div class="chart-toggle-icon">▼</div>
+                        </div>
+                        <div class="chart-content">
+                            {% if best_products_div is not none %}
+                            {{ best_products_div | safe }}
+                            {% else %}
+                            <p class="chart-failed">Unable to load chart</p>
+                            {% endif %}
+                        </div>
+                    </div>
+                
+                    <div class="chart-container">
+                        <div class="chart-header" onclick="toggleChart(event)">
+                            <div class="chart-title">Total Sales per Month</div>
+                            <div class="chart-toggle-icon">▼</div>
+                        </div>
+                        <div class="chart-content">
+                            {% if month_div is not none %}
+                            {{ month_div | safe }}
+                            {% else %}
+                            <p class="chart-failed">Unable to load chart</p>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+        {% elif df.empty %}
+            <h2 class="h4">The CSV is empty, please upload a CSV with customer data <a class="red-text" href="{{ url_for('views.upload_data') }}">here</a></h2>
+        {% else %}
+            <h2 class="h4">The uploaded file is missing or not named properly. 
+                Please upload the csv with customer data <a class="red-text" href="{{ url_for('views.upload_data') }}">here</a></h2>
+        {% endif %}
+    </section>
+{% endblock %}
+
+{% block extra_scripts %}
+    <script src="{{ url_for('static', filename='js/visualizations.js') }}"></script>
+{% endblock %}

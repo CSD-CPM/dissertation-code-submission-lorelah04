@@ -1,0 +1,16 @@
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environment
+.env
+.venv/
+venv/
+
+# PyCharm
+.idea/
+*.iml
+
+# Previous Uploads
+uploads/previous-uploads/*
